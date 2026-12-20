@@ -15,7 +15,7 @@ dependencies = [
     "pikepdf==10.18.4",
     "pyjwt[crypto]==2.15.1",
     "pypdf==7.4.0",
-    "python-multipart==0.0.34",
+    "python-multipart==0.0.36",
     "uvicorn==0.58.0",
 ]
 
