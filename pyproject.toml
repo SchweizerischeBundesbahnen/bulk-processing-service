@@ -14,7 +14,7 @@ dependencies = [
     "httpx==0.29.0",
     "pikepdf==10.18.5",
     "pyjwt[crypto]==2.15.1",
-    "pypdf==7.4.1",
+    "pypdf==7.4.2",
     "python-multipart==0.0.37",
     "uvicorn==0.58.0",
 ]
