@@ -74,7 +74,7 @@ docker run --detach \
 
 An incomplete configuration stops the start rather than falling back to plain HTTP. The material is loaded before the server listens, so a key which does not match its certificate or a wrong `TLS_KEY_PASSWORD` also stops the start, rather than surfacing at the first connection. Callers are authenticated by the API key below, not by client certificates.
 
-**The container healthcheck** follows the configured scheme. It talks to its own process over loopback, so it does not verify the certificate.
+**The container healthcheck** follows the configured scheme. Over HTTPS it verifies the server like a client does: it trusts the certificate in `TLS_CERT_FILE` and checks it against the first name of its subjectAltName. It connects over loopback, so that name does not have to resolve in the container. The container becomes unhealthy if the certificate has expired or names no host in its subjectAltName.
 
 **Certificate renewal.** The certificate is read once, at startup. A renewed certificate takes effect when the container restarts.
 

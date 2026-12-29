@@ -1,4 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv-source
+FROM ghcr.io/intechcore/container-healthcheck:0.1.6@sha256:102b99c45ae846f37aa11f1926c8c2c8591345c214558c82c1c4322dd27ff8f3 AS healthcheck
 
 # ---------------------------------------------------------------- rootfs stage
 # UBI micro has no package manager. dnf of the full UBI image upgrades it and adds what the service needs:
@@ -48,9 +49,12 @@ WORKDIR /app
 COPY --from=python /opt/python /opt/python
 COPY --from=python /app/.venv /app/.venv
 COPY ./app/ /app/app/
+COPY --from=healthcheck /container-healthcheck /usr/local/bin/container-healthcheck
 
 ENV PATH="/app/.venv/bin:${PATH}"
 ENV BULK_PROCESSING_SERVICE_VERSION=${APP_IMAGE_VERSION}
+# The app and the healthcheck read it
+ENV PORT=9070
 ENV JOB_STORAGE_DIR=/data/jobs
 ENV JOB_TTL=24h
 ENV LOG_DIR=/opt/bulk-processing-service/logs
@@ -66,7 +70,8 @@ USER 1000:1000
 
 EXPOSE 9070
 
+# Asks /health on PORT, over HTTPS where TLS_CERT_FILE is set
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["python", "-I", "app/healthcheck_probe.py"]
+    CMD ["container-healthcheck"]
 
 ENTRYPOINT [ "python", "-m", "app.application" ]
