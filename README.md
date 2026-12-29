@@ -13,6 +13,11 @@
 # Bulk Processing Service
 
 Bulk PDF export service for Polarion PDF Exporter. Accepts HTML documents, converts them to PDF via WeasyPrint, and merges into a single output file with optional cover pages.
+
+## Requirements
+
+The image is based on Red Hat UBI 10. On x86_64 it needs a CPU with x86-64-v3 support (AVX2, roughly Intel Haswell or AMD Excavator and newer). On an older CPU, or in a VM that hides these features, the container stops with `Fatal glibc error: CPU does not support x86-64-v3`.
+
 ## Running the Service
 
 ```bash
@@ -69,11 +74,11 @@ docker run --detach \
 
 An incomplete configuration stops the start rather than falling back to plain HTTP. The material is loaded before the server listens, so a key which does not match its certificate or a wrong `TLS_KEY_PASSWORD` also stops the start, rather than surfacing at the first connection. Callers are authenticated by the API key below, not by client certificates.
 
-**The container healthcheck** follows the configured scheme. It talks to its own process over loopback, so it does not verify the certificate.
+**The container healthcheck** follows the configured scheme. Over HTTPS it verifies the server like a client does: it trusts the certificate in `TLS_CERT_FILE` and checks it against the first name of its subjectAltName. It connects over loopback, so that name does not have to resolve in the container. The container becomes unhealthy if the certificate has expired or names no host in its subjectAltName.
 
 **Certificate renewal.** The certificate is read once, at startup. A renewed certificate takes effect when the container restarts.
 
-**Reaching WeasyPrint over https.** The paragraphs above are the inbound side. To have the service itself call WeasyPrint over `https`, set `WEASYPRINT_SERVICE_URL` to an `https` address. The server certificate is verified against the container's trust store, the same model the PDF Exporter uses with the JVM truststore: where WeasyPrint presents a privately signed certificate, install that CA into the container (for example with `update-ca-certificates`, or point the standard `SSL_CERT_FILE` at it) — the application carries no CA of its own. Where WeasyPrint requires an API key, send it with `WEASYPRINT_API_KEY` (only over https).
+**Reaching WeasyPrint over https.** The paragraphs above are the inbound side. To have the service itself call WeasyPrint over `https`, set `WEASYPRINT_SERVICE_URL` to an `https` address. The server certificate is verified against the container's trust store, the same model the PDF Exporter uses with the JVM truststore: where WeasyPrint presents a privately signed certificate, mount that CA into the container and point the standard `SSL_CERT_FILE` at it — the application carries no CA of its own. Where WeasyPrint requires an API key, send it with `WEASYPRINT_API_KEY` (only over https).
 
 ### API key
 
@@ -288,6 +293,14 @@ docker build \
 
 ```bash
 uv run tox
+```
+
+### Scanning the image for vulnerabilities
+
+The workflow `.github/workflows/vulnerability-scan.yml` runs grype on the image every day, on pull requests that change the `Dockerfile`, and on demand. It fails on a high or critical finding that has a fix, and uploads these findings to the Security tab and the pull request. Run grype locally to see the others. A scheduled run that fails opens an issue with the `security` label, or comments on the open one.
+
+```bash
+grype bulk-processing-service:0.0.0
 ```
 
 ### REST API Documentation

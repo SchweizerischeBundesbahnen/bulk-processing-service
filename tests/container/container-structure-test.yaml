@@ -1,15 +1,47 @@
 ---
 schemaVersion: 2.0.0
 commandTests:
-  - name: Python installation - check that the python binary is in the correct location
-    command: which
-    args: [python]
-    expectedOutput: [/usr/local/bin/python]
+  # UBI micro has no which and no grep: the checks use the builtins of the shell, or Python
+  - name: Python runs from the virtual environment
+    command: sh
+    args: [-c, command -v python]
+    expectedOutput: [/app/.venv/bin/python]
   - name: Python version is correct
     command: python
     args: [--version]
     expectedOutput: [Python 3.15.*]
-  - name: uv is installed
-    command: which
-    args: [uv]
-    expectedOutput: [/usr/local/bin/uv]
+  - name: The image is UBI 10
+    command: python
+    args: [-c, 'import platform; r = platform.freedesktop_os_release(); print(r["ID"], r["VERSION_ID"])']
+    expectedOutput: [rhel 10\.]
+  - name: The healthcheck binary runs
+    command: container-healthcheck
+    args: [--version]
+    exitCode: 0
+  # Python and the venv are built in a stage of their own
+  - name: The image has no package manager, no uv, no curl and no compiler
+    command: python
+    args: [-c, 'import shutil, sys; sys.exit(", ".join(t for t in ("dnf", "microdnf", "rpm", "uv", "pip", "curl", "gcc") if shutil.which(t)) or None)']
+    exitCode: 0
+  - name: The dev and test tools are not installed
+    command: python
+    args: [-c, 'import importlib.util, sys; sys.exit(any(importlib.util.find_spec(m) for m in ("tox", "pytest", "ruff", "ty", "pre_commit")))']
+    exitCode: 0
+  # A wheel may load a library of the system, which UBI micro does not have
+  - name: The service finds the libraries it loads
+    command: python
+    args: [-c, import app.app]
+    exitCode: 0
+  - name: The service does not run as root
+    command: python
+    args: [-c, 'import os; print(os.getuid(), os.getgid())']
+    expectedOutput: [1000 1000]
+  - name: The service can write its jobs and logs, and not its code
+    command: python
+    args: [-c, 'import os; print(*(os.access(p, os.W_OK) for p in (os.environ["JOB_STORAGE_DIR"], os.environ["LOG_DIR"], "/app/app", "/app/.venv")))']
+    expectedOutput: [True True False False]
+  # A call to WeasyPrint or Polarion over https is verified against this store
+  - name: Python finds the CA certificates of the image
+    command: python
+    args: [-c, 'import ssl; print(len(ssl.create_default_context().get_ca_certs()) > 50)']
+    expectedOutput: ['True']
