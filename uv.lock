@@ -73,7 +73,7 @@ test = [
 requires-dist = [
     { name = "fastapi", specifier = "==0.170.1" },
     { name = "httpx", specifier = "==0.29.0" },
-    { name = "pikepdf", specifier = "==10.19.0" },
+    { name = "pikepdf", specifier = "==10.20.0" },
     { name = "pyjwt", extras = ["crypto"], specifier = "==2.15.1" },
     { name = "pypdf", specifier = "==7.4.2" },
     { name = "python-multipart", specifier = "==0.0.37" },
@@ -515,29 +515,29 @@ wheels = [
 
 [[package]]
 name = "pikepdf"
-version = "10.19.0"
+version = "10.20.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lxml" },
     { name = "packaging" },
     { name = "pillow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/e6/6b0b11e55ac6f3bbbc9a05590c9c5e9deb28381907a3399cd838098cc070/pikepdf-10.19.0.tar.gz", hash = "sha256:9d280439b616c3044b5713c52c2fce2fed6ed7768a578348d62b2ac3829ed4e7", size = 10125383, upload-time = "2026-12-23T21:01:38.381Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/4b/ab3cf198f2d2cdf186336715b0c14f5851f8646df92cc0c492546198e509/pikepdf-10.20.0.tar.gz", hash = "sha256:35110dac7f5eb46454de5199eb29533b334fb59f2b3cfa642870a9ba3da97f71", size = 10168365, upload-time = "2026-12-29T00:50:46.983Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/f8/eaf7368ebdd86c0d183d38bb9763702efef40e5f56d7c886460d879f9aff/pikepdf-10.19.0-cp314-abi3-macosx_15_0_arm64.whl", hash = "sha256:45a62d865feec6a3f79a2d4e2d25bc78b75f9086aef67bf61b946f4990a10c8a", size = 2207759, upload-time = "2026-12-23T21:00:58.554Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/17/08437398e45db7503672d58df92b6f5f8094cc8e5e84ca47d0964a65aa49/pikepdf-10.19.0-cp314-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:af6d14b8536ed5364f7d01a3d920e7d11ad94de3b9ed53f0653339bc177b77ca", size = 2528920, upload-time = "2026-12-23T21:01:00.649Z" },
-    { url = "https://files.pythonhosted.org/packages/c0/16/413b01d5800c58251f3a8c9533c359fdbbd29b3ef051fc249a91aedbdae4/pikepdf-10.19.0-cp314-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5bf342e3254b82ef55b916ad96dca490dfad7d8c211d75c375b5022f745501a2", size = 2748078, upload-time = "2026-12-23T21:01:02.411Z" },
-    { url = "https://files.pythonhosted.org/packages/88/5a/61e76707c5c6f1053069e4aacfcf020a48971607fca5df3d72dfb2472074/pikepdf-10.19.0-cp314-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:ac36f9fed43a8957f8d23dc5cd1197a9a202286ac8b99e8e4047bcdc25e28c50", size = 4164753, upload-time = "2026-12-23T21:01:04.53Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/b4/5b7b4139f87e803c3d9426e253d6cd9741a3d0ba664acaa01eac77e37f90/pikepdf-10.19.0-cp314-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:a15d21ab0fd7e9092422d4a11bca478b987f1f574878d851e400f3b964cbfc60", size = 4388407, upload-time = "2026-12-23T21:01:06.55Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/00/d7b32febfc9943eade78ce4a5abd860c396703047028532d97a5b94ac5f2/pikepdf-10.19.0-cp314-abi3-win_amd64.whl", hash = "sha256:9a9d8185c236e8c4b6b225470302bcab459cf4f80b251cdc17bb9ee5c5014edd", size = 3974734, upload-time = "2026-12-23T21:01:08.404Z" },
-    { url = "https://files.pythonhosted.org/packages/f6/28/76805a8bc1da206de2075627f08921ed900dab67bec1f41c8cfa8f8ec0bd/pikepdf-10.19.0-cp314-abi3-win_arm64.whl", hash = "sha256:0bf6ff87562fdec0f3827818f3cea9ce0cecc8ce5b927808d7556b47626f894b", size = 4473339, upload-time = "2026-12-23T21:01:10.131Z" },
-    { url = "https://files.pythonhosted.org/packages/39/67/60f37cd4ea08a50fd3e8249385a4242b8409cc66e303eaee70476e980988/pikepdf-10.19.0-cp315-cp315t-macosx_15_0_arm64.whl", hash = "sha256:55d024dca15708b30122c857c4a7aa7e7dc370fc7163b574d5ac9916c3936b10", size = 2219163, upload-time = "2026-12-23T21:01:24.972Z" },
-    { url = "https://files.pythonhosted.org/packages/66/09/d0a3001b75b673490667919fec18f947839f0768db143a2e77c54c5cae9d/pikepdf-10.19.0-cp315-cp315t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b92272371d422909831973f20720e2e15f19fdea1b114d5ba793f5cdbdd0e478", size = 2535435, upload-time = "2026-12-23T21:01:26.896Z" },
-    { url = "https://files.pythonhosted.org/packages/7e/62/029c5eed6a42bef8821bc21de2089a563b5a0401c695b09ed78996a559a0/pikepdf-10.19.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5c28272d174ce7774bf9b1f73b197bce33a21eef5c32343370962aa31c30e4ff", size = 2755491, upload-time = "2026-12-23T21:01:28.918Z" },
-    { url = "https://files.pythonhosted.org/packages/fc/0d/2cba8f64229995f52610b86b3c9d616897789c4a6ddc1b3303bf6fc76ee1/pikepdf-10.19.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:b318b3a02e0d0365a036ce1c6e842d96f286ec593ebd17ed4395ac48b26f9a32", size = 4173947, upload-time = "2026-12-23T21:01:30.841Z" },
-    { url = "https://files.pythonhosted.org/packages/01/9d/ab7662e620eebe6f833db7a1196af7acc62842f0f25b085a7d42207f81c6/pikepdf-10.19.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:a65334bf9eb1b1b9e22043308bf9de8bdff02323d1e0aeadae41820efe67b346", size = 4395895, upload-time = "2026-12-23T21:01:32.754Z" },
-    { url = "https://files.pythonhosted.org/packages/2a/8f/d7a2d0618ff93def03c9a243de17af36fb7ea62811ade487efbccd42f495/pikepdf-10.19.0-cp315-cp315t-win_amd64.whl", hash = "sha256:46610c598782d2e1c65834bdcb810160e5ef2dfb49d7d5db80e10fe7e5bb7094", size = 4002973, upload-time = "2026-12-23T21:01:34.608Z" },
-    { url = "https://files.pythonhosted.org/packages/94/ad/4b09ecc00e94c84cc98d62bb503e54df63e6ae6d7d9f563c92c70d629d12/pikepdf-10.19.0-cp315-cp315t-win_arm64.whl", hash = "sha256:0ab1852e9526271f1cdfce409f703c085c2cfcf3102c40ddb237d1f2041ed00b", size = 4484570, upload-time = "2026-12-23T21:01:36.375Z" },
+    { url = "https://files.pythonhosted.org/packages/48/91/84487ac5e559b39a8011b7a2d0bc493966ea780c8c5655784cb79ebbd58b/pikepdf-10.20.0-cp314-abi3-macosx_15_0_arm64.whl", hash = "sha256:1eefdc5aa8f332170be0c175e52baaea657f95037082ec5bc910b7cb9ade08a1", size = 2796334, upload-time = "2026-12-29T00:50:08.067Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/14/f44861b95df1fc275dd1b3ea3506eb7612e7886c34b991e9b182c84be33f/pikepdf-10.20.0-cp314-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:4804b224ed6120fcf55dbdc2dd8dccb2b075b9328b4bc0e357cdccd687eeb9b3", size = 2775565, upload-time = "2026-12-29T00:50:09.664Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/96/ac155128643dbbc851ea9e50886affdcb308af1bc0919f3f4722a8a9e2e4/pikepdf-10.20.0-cp314-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:4b1160cd4198372d06d0921e6f5dc1bac8a42b281586ebf05e98043be40389fe", size = 3015017, upload-time = "2026-12-29T00:50:11.196Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/79/17ea66b73b81827903935ada443d6f531a46bb7101f9fa2fce433dc64cfe/pikepdf-10.20.0-cp314-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:a80b0e82b19786e3af8ea52fd6c5f8f097c34bed7109d3d675f6f8b7d9a60ef6", size = 4392896, upload-time = "2026-12-29T00:50:13.336Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/d2/ef000e6fd92ac09b07797d0516d5d7c5cd6c6194fa4400cd82a971a8861a/pikepdf-10.20.0-cp314-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:759bc9a7d1d69afddc4b5b7dfec9e6dee428103a66b34c6add1e50ddb226a264", size = 4639909, upload-time = "2026-12-29T00:50:15.343Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/fc/525de077eb49b332d14a9491eb4b94ec6d74b962abacfda4dc72a10d5b40/pikepdf-10.20.0-cp314-abi3-win_amd64.whl", hash = "sha256:c141c96ebd215432641e0041c4ba39a6c13c3546606d4216cd9fa124a41a496d", size = 4159696, upload-time = "2026-12-29T00:50:17.138Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/fb/f69340beecd9289072b797f31f2e0887406e931fdff77f61901ff98e0a48/pikepdf-10.20.0-cp314-abi3-win_arm64.whl", hash = "sha256:9b6b124aa6708cb61be59f819466409aa1f3351f0d6a394b0e10813536b2cd70", size = 4641729, upload-time = "2026-12-29T00:50:18.818Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/3a/f239f982b7e3c03db1de100e596948d969b518c0c846f7de737b3d93a31c/pikepdf-10.20.0-cp315-cp315t-macosx_15_0_arm64.whl", hash = "sha256:d65c94f4dfa2e8289788e10ed8be25431401f82096794246f13fd1c353c7dc32", size = 2808403, upload-time = "2026-12-29T00:50:33.472Z" },
+    { url = "https://files.pythonhosted.org/packages/42/71/6a8073ca277b77e66a7dae5ffaa90fc386c57e01faebb23fa759b15e5f47/pikepdf-10.20.0-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:dce5c8bde1fc84f9f4c4c32da336888b18e75176f4d830d3c07cdcbe3d82c768", size = 2781204, upload-time = "2026-12-29T00:50:35.177Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/6f/0cce396b731d45b8d98d70ccb9868a6c7b06c63d5917d190b935a03fd63f/pikepdf-10.20.0-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:fce91d804d1952229fcf37332b26c8777ebd63dae058fbca9db79e75dc7ff5ae", size = 3023194, upload-time = "2026-12-29T00:50:36.658Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/77/7828bc0593aba617087e71ef3d013a9f688099ed2fa539bab885ed402a94/pikepdf-10.20.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:20d3e4b6a6cdb3f30055a0ce810cf939a47baf1a89013a847a2757f0e74a67f9", size = 4401490, upload-time = "2026-12-29T00:50:38.285Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/2f/37c9fdd139e0df67fa62661f5b7bf689982cb292cc4bb5190f48a78587dd/pikepdf-10.20.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:74a82ef75a4dc4e08a684323fed7e5b274eb830544701c92ef74eb4af7387d25", size = 4647656, upload-time = "2026-12-29T00:50:40.209Z" },
+    { url = "https://files.pythonhosted.org/packages/67/87/bccc338237c1a25fcff773e3cd46ed10e096e4f9f6ae862a6cf776e8791e/pikepdf-10.20.0-cp315-cp315t-win_amd64.whl", hash = "sha256:dae82071320ae949972f3b2562dc1b67d609c2df8c85d3c866209d48edc61c4d", size = 4188226, upload-time = "2026-12-29T00:50:42.521Z" },
+    { url = "https://files.pythonhosted.org/packages/82/19/8de269a746db22da8517d39743cd994971c70bbdb695cfa89ebf76f58b8a/pikepdf-10.20.0-cp315-cp315t-win_arm64.whl", hash = "sha256:3584a5833ab535dc039f483714fd658cd9a563db2f6b045e7c23f0271f66149b", size = 4651374, upload-time = "2026-12-29T00:50:44.458Z" },
 ]
 
 [[package]]
